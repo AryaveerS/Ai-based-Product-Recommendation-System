@@ -1,2 +1,23 @@
-# Ai-based-Product-Recommendation-System
-AI-powered product recommendation system using NLP, HuggingFace transformer embeddings, and PyTorch neural networks to generate intelligent product recommendations based on product descriptions and features. Includes preprocessing, embedding generation, feature engineering, and model training pipeline.
+# AI-Based Product Recommendation System
+
+A product recommender built on NLP. Products are turned into transformer embeddings (HuggingFace sentence-transformers), similar items are found with cosine similarity, and a PyTorch model is trained on user interactions to personalize the results.
+
+## Status
+
+Early development. The repository currently holds project setup only. The planned pieces are:
+
+- Data loading and validation for products and user interactions
+- Text preprocessing and feature engineering
+- Embedding generation with a disk cache
+- Content-based recommendations and free-text search
+- Ranking metrics and baselines for evaluation
+- A PyTorch two-tower model trained on interactions
+- A CLI and a small FastAPI service
+
+## Stack
+
+Python, sentence-transformers, PyTorch, pandas, FastAPI, pytest.
+
+## Contributing
+
+Work happens in small pull requests, one logical change each. See [AGENTS.md](AGENTS.md) for the branch, commit and merge rules.
