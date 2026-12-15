@@ -18,6 +18,14 @@ Early development. The repository currently holds project setup only. The planne
 
 Python, sentence-transformers, PyTorch, pandas, FastAPI, pytest.
 
+## Development
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+pytest
+```
+
 ## Contributing
 
 Work happens in small pull requests, one logical change each. See [AGENTS.md](AGENTS.md) for the branch, commit and merge rules.
