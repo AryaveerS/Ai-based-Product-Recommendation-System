@@ -24,6 +24,8 @@ Python, sentence-transformers, PyTorch, pandas, FastAPI, pytest.
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 pytest
+ruff check . && ruff format --check .
+pre-commit install
 ```
 
 ## Contributing
