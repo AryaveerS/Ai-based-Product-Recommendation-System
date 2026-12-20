@@ -28,6 +28,10 @@ ruff check . && ruff format --check .
 pre-commit install
 ```
 
+## CI
+
+GitHub Actions runs ruff and pytest on every push to `main` and on every pull request, with Python 3.11 and 3.12.
+
 ## Contributing
 
 Work happens in small pull requests, one logical change each. See [AGENTS.md](AGENTS.md) for the branch, commit and merge rules.
