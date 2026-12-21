@@ -6,8 +6,9 @@ import unicodedata
 
 from recsys.models import Product
 
-TAG_RE = re.compile(r"<[^>]*>")
+TAG_RE = re.compile(r"</?[a-zA-Z!][^>]*>")
 SPACE_RE = re.compile(r"\s+")
+ZERO_WIDTH_RE = re.compile("[\u200b\u200c\u200d\u2060\ufeff]")
 
 
 def clean_text(text: str) -> str:
@@ -15,6 +16,7 @@ def clean_text(text: str) -> str:
     text = TAG_RE.sub(" ", text)
     text = html.unescape(text)
     text = unicodedata.normalize("NFKC", text)
+    text = ZERO_WIDTH_RE.sub("", text)
     return SPACE_RE.sub(" ", text.lower()).strip()
 
 
