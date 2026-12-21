@@ -1,6 +1,6 @@
 # PR tracker
 
-Merged co-authored PRs in this repo: 14
+Merged co-authored PRs in this repo: 15
 
 | # | PR | Title | Merged (date) | Trailer verified |
 |---|----|-------|---------------|------------------|
@@ -18,3 +18,4 @@ Merged co-authored PRs in this repo: 14
 | 12 | #49 | docs: add data format guide | 2026-12-21 | Yes |
 | 13 | #50 | feat: add text cleaning for product descriptions | 2026-12-21 | Yes |
 | 14 | #51 | feat: build one cleaned text field per product | 2026-12-21 | Yes |
+| 15 | #52 | test: cover unicode, markup and long text in preprocessing | 2026-12-21 | Yes |
