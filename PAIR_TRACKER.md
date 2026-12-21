@@ -1,6 +1,6 @@
 # PR tracker
 
-Merged co-authored PRs in this repo: 12
+Merged co-authored PRs in this repo: 13
 
 | # | PR | Title | Merged (date) | Trailer verified |
 |---|----|-------|---------------|------------------|
@@ -16,3 +16,4 @@ Merged co-authored PRs in this repo: 12
 | 10 | #47 | feat: add seeded synthetic interactions generator | 2026-12-21 | Yes |
 | 11 | #48 | feat: split interactions into train, validation and test without leakage | 2026-12-21 | Yes |
 | 12 | #49 | docs: add data format guide | 2026-12-21 | Yes |
+| 13 | #50 | feat: add text cleaning for product descriptions | 2026-12-21 | Yes |
