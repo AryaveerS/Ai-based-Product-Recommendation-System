@@ -1,6 +1,6 @@
 # PR tracker
 
-Merged co-authored PRs in this repo: 8
+Merged co-authored PRs in this repo: 9
 
 | # | PR | Title | Merged (date) | Trailer verified |
 |---|----|-------|---------------|------------------|
@@ -12,3 +12,4 @@ Merged co-authored PRs in this repo: 8
 | 6 | #43 | feat: add typed settings module with env overrides | 2026-12-20 | Yes |
 | 7 | #44 | feat: add Product and Interaction data classes with validation | 2026-12-21 | Yes |
 | 8 | #45 | feat: add sample product catalog and CSV loader | 2026-12-21 | Yes |
+| 9 | #46 | feat: report line numbers and duplicate ids when loading products | 2026-12-21 | Yes |
