@@ -1,6 +1,6 @@
 # PR tracker
 
-Merged co-authored PRs in this repo: 6
+Merged co-authored PRs in this repo: 7
 
 | # | PR | Title | Merged (date) | Trailer verified |
 |---|----|-------|---------------|------------------|
@@ -10,3 +10,4 @@ Merged co-authored PRs in this repo: 6
 | 4 | #41 | chore: add ruff lint and format config with pre-commit hooks | 2026-12-15 | Yes |
 | 5 | #42 | ci: run ruff and pytest with GitHub Actions | 2026-12-20 | Yes |
 | 6 | #43 | feat: add typed settings module with env overrides | 2026-12-20 | Yes |
+| 7 | #44 | feat: add Product and Interaction data classes with validation | 2026-12-21 | Yes |
