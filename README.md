@@ -28,6 +28,8 @@ ruff check . && ruff format --check .
 pre-commit install
 ```
 
+Embedding with a real model needs the extra: `pip install -e ".[embeddings]"`. Tests use a fake model and do not need it.
+
 ## Documentation
 
 - [Data format](docs/data.md): catalog CSV, interactions and the train/validation/test split
