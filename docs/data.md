@@ -23,7 +23,8 @@ raises `ValueError` with the file name and line for:
 - a negative or non-numeric `price`
 - a duplicate `product_id`
 
-`Product.text` joins the title and description. Later steps embed this text.
+`recsys.text.product_text` builds one cleaned text field per product from its title, category
+and description. Later steps embed this text.
 
 ## Interactions
 
