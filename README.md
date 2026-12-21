@@ -28,6 +28,10 @@ ruff check . && ruff format --check .
 pre-commit install
 ```
 
+## Documentation
+
+- [Data format](docs/data.md): catalog CSV, interactions and the train/validation/test split
+
 ## CI
 
 GitHub Actions runs ruff and pytest on every push to `main` and on every pull request, with Python 3.11 and 3.12.
