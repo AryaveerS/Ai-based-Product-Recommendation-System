@@ -1,6 +1,6 @@
 # PR tracker
 
-Merged co-authored PRs in this repo: 17
+Merged co-authored PRs in this repo: 18
 
 | # | PR | Title | Merged (date) | Trailer verified |
 |---|----|-------|---------------|------------------|
@@ -21,3 +21,4 @@ Merged co-authored PRs in this repo: 17
 | 15 | #52 | test: cover unicode, markup and long text in preprocessing | 2026-12-21 | Yes |
 | 16 | #53 | feat: encode product category and price as numeric features | 2026-12-21 | Yes |
 | 17 | #54 | feat: add embedder wrapper with batching | 2026-12-21 | Yes |
+| 18 | #55 | feat: cache embeddings on disk by model name and text hash | 2026-12-21 | Yes |
