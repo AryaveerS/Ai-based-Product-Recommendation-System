@@ -30,7 +30,7 @@ pre-commit install
 
 Embedding with a real model needs the extra: `pip install -e ".[embeddings]"`. Tests use a fake model and do not need it.
 
-Build product embeddings with `recsys embed --output embeddings.json` (needs the `embeddings` extra; the model name comes from `RECSYS_MODEL_NAME`).
+Build product embeddings with `recsys embed --output embeddings.json` (needs the `embeddings` extra; the model name and batch size come from `RECSYS_MODEL_NAME` and `RECSYS_BATCH_SIZE`; the device is picked automatically: CUDA, then Apple MPS, then CPU).
 
 ## Documentation
 

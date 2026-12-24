@@ -14,8 +14,8 @@ class FakeModel:
         return [[float(len(s)), 1.0] for s in sentences]
 
 
-def fake_embedder(model_name):
-    return Embedder(FakeModel())
+def fake_embedder(model_name, batch_size):
+    return Embedder(FakeModel(), batch_size)
 
 
 @pytest.fixture(autouse=True)
@@ -51,3 +51,15 @@ def test_missing_command_exits_with_usage_error():
     with pytest.raises(SystemExit) as error:
         main([], fake_embedder)
     assert error.value.code == 2
+
+
+def test_embed_passes_batch_size_from_environment(tmp_path, monkeypatch):
+    monkeypatch.setenv("RECSYS_BATCH_SIZE", "16")
+    seen = []
+
+    def factory(model_name, batch_size):
+        seen.append(batch_size)
+        return fake_embedder(model_name, batch_size)
+
+    main(["embed", "--products", str(PRODUCTS), "--output", str(tmp_path / "e.json")], factory)
+    assert seen == [16]
