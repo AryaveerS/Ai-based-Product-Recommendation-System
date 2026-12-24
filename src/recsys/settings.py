@@ -14,6 +14,7 @@ class Settings:
     model_name: str = "sentence-transformers/all-MiniLM-L6-v2"
     seed: int = 42
     top_k: int = 10
+    batch_size: int = 64
 
     @classmethod
     def from_env(cls, env: dict[str, str] | None = None) -> "Settings":
@@ -31,6 +32,7 @@ class Settings:
                     f"Invalid value for {ENV_PREFIX}{field.name.upper()}: {raw!r}"
                 ) from error
         settings = cls(**values)
-        if settings.top_k < 1:
-            raise ValueError("top_k must be at least 1")
+        for name in ("top_k", "batch_size"):
+            if getattr(settings, name) < 1:
+                raise ValueError(f"{name} must be at least 1")
         return settings

@@ -16,7 +16,9 @@ def embed_products(args: argparse.Namespace, make_embedder: Callable[..., Embedd
     settings = Settings.from_env()
     products = load_products(args.products or settings.data_dir / "products.csv")
     embedder = CachedEmbedder(
-        make_embedder(settings.model_name), settings.model_name, settings.cache_dir
+        make_embedder(settings.model_name, settings.batch_size),
+        settings.model_name,
+        settings.cache_dir,
     )
     vectors = embedder.embed([product_text(product) for product in products])
     output = {

@@ -1,8 +1,10 @@
 import builtins
+import sys
+from types import SimpleNamespace
 
 import pytest
 
-from recsys.embedder import Embedder
+from recsys.embedder import Embedder, pick_device
 
 
 class FakeModel:
@@ -50,3 +52,24 @@ def test_from_pretrained_explains_missing_extra(monkeypatch):
     monkeypatch.setattr(builtins, "__import__", fake_import)
     with pytest.raises(ImportError, match="embeddings"):
         Embedder.from_pretrained("any-model")
+
+
+def fake_torch(cuda=False, mps=False):
+    return SimpleNamespace(
+        cuda=SimpleNamespace(is_available=lambda: cuda),
+        backends=SimpleNamespace(mps=SimpleNamespace(is_available=lambda: mps)),
+    )
+
+
+@pytest.mark.parametrize(
+    "cuda, mps, expected",
+    [(True, True, "cuda"), (True, False, "cuda"), (False, True, "mps"), (False, False, "cpu")],
+)
+def test_pick_device_prefers_cuda_then_mps(monkeypatch, cuda, mps, expected):
+    monkeypatch.setitem(sys.modules, "torch", fake_torch(cuda, mps))
+    assert pick_device() == expected
+
+
+def test_pick_device_falls_back_to_cpu_without_torch(monkeypatch):
+    monkeypatch.setitem(sys.modules, "torch", None)
+    assert pick_device() == "cpu"

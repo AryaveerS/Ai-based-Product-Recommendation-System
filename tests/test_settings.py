@@ -10,6 +10,7 @@ def test_defaults():
     assert settings.data_dir == Path("data")
     assert settings.seed == 42
     assert settings.top_k == 10
+    assert settings.batch_size == 64
 
 
 def test_env_overrides():
@@ -28,6 +29,11 @@ def test_invalid_number_names_the_variable():
 def test_top_k_must_be_positive():
     with pytest.raises(ValueError, match="top_k"):
         Settings.from_env({"RECSYS_TOP_K": "0"})
+
+
+def test_batch_size_must_be_positive():
+    with pytest.raises(ValueError, match="batch_size"):
+        Settings.from_env({"RECSYS_BATCH_SIZE": "0"})
 
 
 def test_settings_are_immutable():
