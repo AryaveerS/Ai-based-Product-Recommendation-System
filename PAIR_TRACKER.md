@@ -1,6 +1,6 @@
 # PR tracker
 
-Merged co-authored PRs in this repo: 19
+Merged co-authored PRs in this repo: 20
 
 | # | PR | Title | Merged (date) | Trailer verified |
 |---|----|-------|---------------|------------------|
@@ -23,3 +23,4 @@ Merged co-authored PRs in this repo: 19
 | 17 | #54 | feat: add embedder wrapper with batching | 2026-12-21 | Yes |
 | 18 | #55 | feat: cache embeddings on disk by model name and text hash | 2026-12-21 | Yes |
 | 19 | #56 | feat: add recsys embed command to build and save product embeddings | 2026-12-24 | Yes |
+| 20 | #57 | feat: pick the best device and read batch size from settings | 2026-12-24 | Yes |
