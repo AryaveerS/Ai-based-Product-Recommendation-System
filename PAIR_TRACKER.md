@@ -1,6 +1,6 @@
 # PR tracker
 
-Merged co-authored PRs in this repo: 21
+Merged co-authored PRs in this repo: 22
 
 | # | PR | Title | Merged (date) | Trailer verified |
 |---|----|-------|---------------|------------------|
@@ -25,3 +25,4 @@ Merged co-authored PRs in this repo: 21
 | 19 | #56 | feat: add recsys embed command to build and save product embeddings | 2026-12-24 | Yes |
 | 20 | #57 | feat: pick the best device and read batch size from settings | 2026-12-24 | Yes |
 | 21 | #58 | feat: add cosine-similarity index over embeddings | 2026-12-26 | Yes |
+| 22 | #59 | feat: recommend similar products excluding the query item | 2026-12-26 | Yes |

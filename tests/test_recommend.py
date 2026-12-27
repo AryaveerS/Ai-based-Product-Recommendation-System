@@ -1,7 +1,7 @@
 import pytest
 
 from recsys.index import CosineIndex
-from recsys.recommend import recommend_similar
+from recsys.recommend import recommend_similar, search
 
 INDEX = CosineIndex(
     ["east", "north", "northeast", "west"],
@@ -39,3 +39,35 @@ def test_unknown_product_raises():
 def test_k_must_be_positive():
     with pytest.raises(ValueError, match="at least 1"):
         recommend_similar(INDEX, "east", k=0)
+
+
+class KeywordEmbedder:
+    """Maps a text to a vector counting the words 'east' and 'north'."""
+
+    def __init__(self):
+        self.seen = []
+
+    def embed(self, texts):
+        self.seen.extend(texts)
+        return [[float(t.split().count("east")), float(t.split().count("north"))] for t in texts]
+
+
+def test_search_ranks_by_similarity_to_the_embedded_query():
+    results = search(INDEX, KeywordEmbedder(), "north", k=2)
+    assert [item_id for item_id, _ in results] == ["north", "northeast"]
+
+
+def test_search_cleans_the_query_before_embedding():
+    embedder = KeywordEmbedder()
+    search(INDEX, embedder, "  <b>EAST</b>  ")
+    assert embedder.seen == ["east"]
+
+
+def test_search_rejects_empty_queries():
+    with pytest.raises(ValueError, match="query"):
+        search(INDEX, KeywordEmbedder(), " <br> ")
+
+
+def test_search_validates_k():
+    with pytest.raises(ValueError, match="at least 1"):
+        search(INDEX, KeywordEmbedder(), "east", k=0)
