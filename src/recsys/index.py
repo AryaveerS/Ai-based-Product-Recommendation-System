@@ -33,13 +33,20 @@ class CosineIndex:
     def vector(self, item_id: str) -> list[float]:
         return self.vectors[self.position[item_id]]
 
-    def search(self, query: list[float], k: int = 10) -> list[tuple[str, float]]:
-        """Return up to k (id, similarity) pairs, most similar first."""
+    def search(
+        self, query: list[float], k: int = 10, allowed: set[str] | None = None
+    ) -> list[tuple[str, float]]:
+        """Return up to k (id, similarity) pairs, most similar first.
+
+        If `allowed` is given, only those ids are ranked.
+        """
         if k < 1:
             raise ValueError("k must be at least 1")
         if self.vectors and len(query) != len(self.vectors[0]):
             raise ValueError("query length does not match the index")
         query = _normalize(query)
         scores = [sum(a * b for a, b in zip(query, vector, strict=True)) for vector in self.vectors]
-        ranked = sorted(zip(self.ids, scores, strict=True), key=lambda pair: (-pair[1], pair[0]))
-        return ranked[:k]
+        pairs = zip(self.ids, scores, strict=True)
+        if allowed is not None:
+            pairs = (pair for pair in pairs if pair[0] in allowed)
+        return sorted(pairs, key=lambda pair: (-pair[1], pair[0]))[:k]
