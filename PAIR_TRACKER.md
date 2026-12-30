@@ -1,6 +1,6 @@
 # PR tracker
 
-Merged co-authored PRs in this repo: 24
+Merged co-authored PRs in this repo: 25
 
 | # | PR | Title | Merged (date) | Trailer verified |
 |---|----|-------|---------------|------------------|
@@ -28,3 +28,4 @@ Merged co-authored PRs in this repo: 24
 | 22 | #59 | feat: recommend similar products excluding the query item | 2026-12-26 | Yes |
 | 23 | #60 | feat: add free-text product search using the same embedder | 2026-12-27 | Yes |
 | 24 | #61 | feat: add category and price filters for recommendations | 2026-12-28 | Yes |
+| 25 | #62 | feat: recommend products from a user's interaction history | 2026-12-29 | Yes |
