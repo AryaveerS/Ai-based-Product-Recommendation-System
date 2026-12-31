@@ -63,3 +63,15 @@ def test_embed_passes_batch_size_from_environment(tmp_path, monkeypatch):
 
     main(["embed", "--products", str(PRODUCTS), "--output", str(tmp_path / "e.json")], factory)
     assert seen == [16]
+
+
+def test_evaluate_prints_every_metric(tmp_path, capsys):
+    embeddings = tmp_path / "embeddings.json"
+    main(["embed", "--products", str(PRODUCTS), "--output", str(embeddings)], fake_embedder)
+    capsys.readouterr()
+    main(["evaluate", "--embeddings", str(embeddings), "--products", str(PRODUCTS), "--k", "5"])
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[0].startswith("User profile recommender")
+    names = [line.split(":")[0] for line in lines[1:]]
+    assert names == ["precision@5", "recall@5", "map@5", "ndcg@5"]
+    assert all(0.0 <= float(line.split(": ")[1]) <= 1.0 for line in lines[1:])
