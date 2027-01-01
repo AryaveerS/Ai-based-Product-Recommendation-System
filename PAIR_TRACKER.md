@@ -1,6 +1,6 @@
 # PR tracker
 
-Merged co-authored PRs in this repo: 27
+Merged co-authored PRs in this repo: 28
 
 | # | PR | Title | Merged (date) | Trailer verified |
 |---|----|-------|---------------|------------------|
@@ -31,3 +31,4 @@ Merged co-authored PRs in this repo: 27
 | 25 | #62 | feat: recommend products from a user's interaction history | 2026-12-29 | Yes |
 | 26 | #63 | test: cover recommender behaviour on a tiny hand-made catalog | 2026-12-30 | Yes |
 | 27 | #64 | feat: add ranking metrics precision, recall, MAP and NDCG | 2026-12-30 | Yes |
+| 28 | #65 | feat: add evaluation of the recommender on the test split | 2026-12-31 | Yes |

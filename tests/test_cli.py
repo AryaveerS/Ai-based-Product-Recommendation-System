@@ -65,13 +65,23 @@ def test_embed_passes_batch_size_from_environment(tmp_path, monkeypatch):
     assert seen == [16]
 
 
-def test_evaluate_prints_every_metric(tmp_path, capsys):
+def test_evaluate_compares_the_recommender_with_both_baselines(tmp_path, capsys):
     embeddings = tmp_path / "embeddings.json"
     main(["embed", "--products", str(PRODUCTS), "--output", str(embeddings)], fake_embedder)
     capsys.readouterr()
     main(["evaluate", "--embeddings", str(embeddings), "--products", str(PRODUCTS), "--k", "5"])
     lines = capsys.readouterr().out.splitlines()
-    assert lines[0].startswith("User profile recommender")
-    names = [line.split(":")[0] for line in lines[1:]]
-    assert names == ["precision@5", "recall@5", "map@5", "ndcg@5"]
-    assert all(0.0 <= float(line.split(": ")[1]) <= 1.0 for line in lines[1:])
+    assert lines[0] == "100 synthetic users, test split, k=5"
+    assert [line for line in lines if not line.startswith(" ")][1:] == [
+        "user profile",
+        "popularity",
+        "random",
+    ]
+    metrics = [line.split(": ") for line in lines if line.startswith("  ")]
+    assert [name.strip() for name, _ in metrics] == [
+        "precision@5",
+        "recall@5",
+        "map@5",
+        "ndcg@5",
+    ] * 3
+    assert all(0.0 <= float(value) <= 1.0 for _, value in metrics)
