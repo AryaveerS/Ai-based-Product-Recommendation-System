@@ -1,10 +1,11 @@
-"""Command line interface: `recsys embed`."""
+"""Command line interface: `recsys embed` and `recsys evaluate`."""
 
 import argparse
 import json
 from collections.abc import Callable
 from pathlib import Path
 
+from recsys.baselines import popularity_recommender, random_recommender
 from recsys.cache import CachedEmbedder
 from recsys.data import load_products
 from recsys.embedder import Embedder
@@ -43,10 +44,18 @@ def evaluate_recommender(args: argparse.Namespace, make_embedder: Callable[..., 
         products, n_users=args.users, per_user=args.per_user, seed=settings.seed
     )
     split = split_interactions(interactions, seed=settings.seed)
-    scores = evaluate(profile_recommender(index, split.train, args.k), split.test, args.k)
-    print(f"User profile recommender on {args.users} synthetic users, test split")
-    for name, value in scores.items():
-        print(f"{name}: {value:.4f}")
+    recommenders = {
+        "user profile": profile_recommender(index, split.train, args.k),
+        "popularity": popularity_recommender(split.train, args.k),
+        "random": random_recommender(
+            [product.product_id for product in products], split.train, args.k, settings.seed
+        ),
+    }
+    print(f"{args.users} synthetic users, test split, k={args.k}")
+    for name, recommend in recommenders.items():
+        print(name)
+        for metric, value in evaluate(recommend, split.test, args.k).items():
+            print(f"  {metric}: {value:.4f}")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -58,7 +67,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     embed.add_argument("--output", type=Path, default=Path("embeddings.json"))
     embed.set_defaults(run=embed_products)
-    score = commands.add_parser("evaluate", help="score the user profile recommender")
+    score = commands.add_parser("evaluate", help="score the recommenders and baselines")
     score.add_argument("--embeddings", type=Path, default=Path("embeddings.json"))
     score.add_argument(
         "--products", type=Path, help="products CSV, default <data_dir>/products.csv"

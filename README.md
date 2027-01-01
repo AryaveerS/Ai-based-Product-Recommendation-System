@@ -32,7 +32,7 @@ Embedding with a real model needs the extra: `pip install -e ".[embeddings]"`. T
 
 Build product embeddings with `recsys embed --output embeddings.json` (needs the `embeddings` extra; the model name and batch size come from `RECSYS_MODEL_NAME` and `RECSYS_BATCH_SIZE`; the device is picked automatically: CUDA, then Apple MPS, then CPU).
 
-Score the user profile recommender on synthetic data with `recsys evaluate --embeddings embeddings.json`. It prints precision, recall, MAP and NDCG at k on the held-out test split.
+Compare the user profile recommender with a popularity and a random baseline on synthetic data with `recsys evaluate --embeddings embeddings.json`. It prints precision, recall, MAP and NDCG at k on the held-out test split.
 
 ## Documentation
 
