@@ -37,6 +37,7 @@ Compare the user profile recommender with a popularity and a random baseline on 
 ## Documentation
 
 - [Data format](docs/data.md): catalog CSV, interactions and the train/validation/test split
+- [Evaluation results](docs/results.md): the user profile recommender against the popularity and random baselines
 
 ## CI
 
